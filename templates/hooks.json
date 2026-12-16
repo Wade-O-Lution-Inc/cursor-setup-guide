@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeSubmitPrompt": [
+      {
+        "command": ".cursor/hooks/detect-secrets.sh",
+        "timeout": 5
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/block-no-verify.sh",
+        "timeout": 5
+      },
+      {
+        "command": ".cursor/hooks/supply-chain-gate.sh",
+        "timeout": 5
+      }
+    ],
+    "beforeTabFileRead": [
+      {
+        "command": ".cursor/hooks/block-sensitive-reads.sh",
+        "timeout": 5
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": ".cursor/hooks/mcp-safety-gate.sh",
+        "timeout": 5
+      }
+    ]
+  }
+}
