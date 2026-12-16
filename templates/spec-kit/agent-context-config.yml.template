@@ -1,4 +1,0 @@
-context_file: {CONTEXT_FILE}
-context_markers:
-  start: <!-- SPECKIT START -->
-  end: <!-- SPECKIT END -->
